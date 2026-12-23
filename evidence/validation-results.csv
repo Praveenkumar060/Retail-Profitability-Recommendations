@@ -1,0 +1,12 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"483 valid, 39 returns, 699180.00 sales, 244662.88 profit, 34.99% margin","483 valid, 39 returns, 699180.00 sales, 244662.88 profit, 34.99% margin",PASS,"output/baseline.csv, All"
+T02,Missing or empty input,"Missing input file, Empty input file, No transaction rows","Missing input file, Empty input file, No transaction rows",PASS,"validate.py absent(), missing, empty and header-only files in a temporary folder"
+T03,Constraint violation,Unexpected return flag on row 2,Unexpected return flag on row 2,PASS,"validate.py invalid(), temporary copy of row 2 with returned=2"
+T04,Source reconciliation,"525 = 483 valid + 25 copies + 17 excluded, 8 labels cleaned","525 = 483 valid + 25 copies + 17 excluded, 8 labels cleaned",PASS,output/row-decisions.csv
+T05,Task 3 comparison,30/30 KPI comparisons agree,30/30 KPI comparisons agree,PASS,"evidence/dashboard-check.csv, five groups with six measures each"
+T06,Ranking and profit impacts,"2279.10, 1557.30, 1274.35, 5110.75 CU","2279.10, 1557.30, 1274.35, 5110.75 CU",PASS,"output/recommendations.csv, independent calculations in impact_check()"
+T07,No intervention,No change in all four cases,No change in all four cases,PASS,"validate.py zero_case(), all assumptions set to zero"
+T08,Assumption bounds,Prevented returns must be a whole number from 0 to 13 / Each percentage must be between 0 and 100,Prevented returns must be a whole number from 0 to 13 / Each percentage must be between 0 and 100,PASS,"validate.py bounds(), try 14 of 13 returns and negative volume loss"
+T09,Price sensitivity,"Break-even volume loss 2.83%, 3% loss gives -92.97 CU","Break-even volume loss 2.83%, 3% loss gives -92.97 CU",PASS,"output/sensitivity.csv, Accessories"
+T10,Electronics return mix,"78 pairs, 20 dilute margin, mean profit 1274.35 CU","78 pairs, 20 dilute margin, mean profit 1274.35 CU",PASS,output/electronics-pairs.csv and output/electronics-returns.csv
+T11,Saved output check,6 saved tables match a fresh analysis,6 saved tables match a fresh analysis,PASS,"validate.py files(), every row of all six output CSVs"

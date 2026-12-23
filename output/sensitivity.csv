@@ -1,0 +1,7 @@
+scenario,assumption,extra_profit_cu,total_margin_pct,change_in_margin_pp
+Office,"1.00% lower unit cost, sales unchanged",1139.55,35.16,0.163
+Office,"3.00% lower unit cost, sales unchanged",3418.65,35.48,0.489
+Accessories,"1.00% higher prices, 1.00% fewer units sold",1007.21,35.14,0.145
+Accessories,"1.00% higher prices, 3.00% fewer units sold",-92.97,35.14,0.146
+Electronics,1 fewer return at returned-order averages,637.17,35.01,0.014
+Electronics,3 fewer returns at returned-order averages,1911.52,35.03,0.041

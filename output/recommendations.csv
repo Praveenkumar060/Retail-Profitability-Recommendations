@@ -1,0 +1,5 @@
+rank,scenario,assumption,extra_sales_cu,change_in_cost_cu,extra_profit_cu,total_sales_cu,total_cost_cu,total_profit_cu,total_margin_pct,change_in_margin_pp,total_returns,total_return_rate_pct
+1,Office,"2.00% lower unit cost, sales unchanged",0.00,-2279.10,2279.10,699180.00,452238.02,246941.98,35.32,0.326,39,8.07
+2,Accessories,"1.00% higher prices, unit volume unchanged",1557.30,0.00,1557.30,700737.30,454517.12,246220.18,35.14,0.144,39,8.07
+3,Electronics,2 fewer returns at returned-order averages,3090.77,1816.42,1274.35,702270.77,456333.54,245937.23,35.02,0.027,37,7.66
+,Combined,"All three changes, no interactions",4648.07,-462.68,5110.75,703828.07,454054.44,249773.63,35.49,0.495,37,7.66

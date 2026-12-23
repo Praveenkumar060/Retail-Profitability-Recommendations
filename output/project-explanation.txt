@@ -1,0 +1,11 @@
+Which change could improve retail margins the most?
+
+For Task 4 of my Data Analyst Internship at SWYNEX Technologies, I used Python to compare three ideas using the simulated retail sales data. The 483 valid orders showed a gross margin of 34.99%.
+
+I would start by asking suppliers for better quotes on Office products. A 2% cut in unit costs could add 2,279.10 currency units to gross profit at the same sales volume. That was the largest of the three estimates.
+
+I also tested a 1% price increase for Accessories and a scenario where customers kept two more Electronics orders. In the pricing example, a 3% drop in units sold would cut gross profit by 92.97 currency units even though the margin percentage improved.
+
+That is why I would track both gross profit and margin before expanding any trial. The estimates cover the sample period and exclude trial costs. All 11 validation tests passed, including a comparison with the Task 3 dashboard.
+
+#SWYNEX #DataAnalytics #Python #RetailAnalytics

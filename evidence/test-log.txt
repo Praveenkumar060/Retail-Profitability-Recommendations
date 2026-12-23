@@ -1,0 +1,59 @@
+Retail margin recommendations, Task 4
+Simulated records. Amounts in currency units (CU).
+
+T01 PASS  Normal input
+Expected  483 valid, 39 returns, 699180.00 sales, 244662.88 profit, 34.99% margin
+Observed  483 valid, 39 returns, 699180.00 sales, 244662.88 profit, 34.99% margin
+Evidence  output/baseline.csv, All
+
+T02 PASS  Missing or empty input
+Expected  Missing input file, Empty input file, No transaction rows
+Observed  Missing input file, Empty input file, No transaction rows
+Evidence  validate.py absent(), missing, empty and header-only files in a temporary folder
+
+T03 PASS  Constraint violation
+Expected  Unexpected return flag on row 2
+Observed  Unexpected return flag on row 2
+Evidence  validate.py invalid(), temporary copy of row 2 with returned=2
+
+T04 PASS  Source reconciliation
+Expected  525 = 483 valid + 25 copies + 17 excluded, 8 labels cleaned
+Observed  525 = 483 valid + 25 copies + 17 excluded, 8 labels cleaned
+Evidence  output/row-decisions.csv
+
+T05 PASS  Task 3 comparison
+Expected  30/30 KPI comparisons agree
+Observed  30/30 KPI comparisons agree
+Evidence  evidence/dashboard-check.csv, five groups with six measures each
+
+T06 PASS  Ranking and profit impacts
+Expected  2279.10, 1557.30, 1274.35, 5110.75 CU
+Observed  2279.10, 1557.30, 1274.35, 5110.75 CU
+Evidence  output/recommendations.csv, independent calculations in impact_check()
+
+T07 PASS  No intervention
+Expected  No change in all four cases
+Observed  No change in all four cases
+Evidence  validate.py zero_case(), all assumptions set to zero
+
+T08 PASS  Assumption bounds
+Expected  Prevented returns must be a whole number from 0 to 13 / Each percentage must be between 0 and 100
+Observed  Prevented returns must be a whole number from 0 to 13 / Each percentage must be between 0 and 100
+Evidence  validate.py bounds(), try 14 of 13 returns and negative volume loss
+
+T09 PASS  Price sensitivity
+Expected  Break-even volume loss 2.83%, 3% loss gives -92.97 CU
+Observed  Break-even volume loss 2.83%, 3% loss gives -92.97 CU
+Evidence  output/sensitivity.csv, Accessories
+
+T10 PASS  Electronics return mix
+Expected  78 pairs, 20 dilute margin, mean profit 1274.35 CU
+Observed  78 pairs, 20 dilute margin, mean profit 1274.35 CU
+Evidence  output/electronics-pairs.csv and output/electronics-returns.csv
+
+T11 PASS  Saved output check
+Expected  6 saved tables match a fresh analysis
+Observed  6 saved tables match a fresh analysis
+Evidence  validate.py files(), every row of all six output CSVs
+
+11/11 tests passed
